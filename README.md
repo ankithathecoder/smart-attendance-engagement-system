@@ -6,7 +6,6 @@ The system captures webcam input, extracts behavioral features, predicts attenti
 ---
 
 ## Features
-
 * Real-time face detection using OpenCV
 * Attention prediction using a trained Machine Learning model
 * Attendance evaluation based on session duration
@@ -18,7 +17,6 @@ The system captures webcam input, extracts behavioral features, predicts attenti
 ---
 
 ## Technologies Used
-
 * Python
 * Flask
 * OpenCV
@@ -30,7 +28,6 @@ The system captures webcam input, extracts behavioral features, predicts attenti
 ---
 
 ## How the System Works
-
 1. The user navigates to the **Analyze** page and starts a session.
 2. The webcam opens and begins capturing frames.
 3. The system detects the user's face and extracts behavioral features such as:
@@ -67,7 +64,6 @@ The system captures webcam input, extracts behavioral features, predicts attenti
 ---
 
 ## Installation
-
 1. Clone the repository
 
 ```bash
@@ -94,7 +90,6 @@ http://127.0.0.1:5000
 
 ---
 ## Model Files
-
 The trained machine learning model files are not included in this repository.
 
 To run the project fully, place the trained model files inside the `models/` directory:
@@ -102,10 +97,10 @@ To run the project fully, place the trained model files inside the `models/` dir
 models/
 ├── attention_model.pkl
 └── label_encoder.pkl
+
 ---
 
 ## Limitations
-
 * Face detection accuracy depends on lighting conditions.
 * Attention prediction is based on limited behavioral features.
 * The system is intended for demonstration and research purposes.
@@ -113,7 +108,6 @@ models/
 ---
 
 ## Future Improvements
-
 * Real-time webcam streaming inside the browser
 * Improved attention detection models
 * Multi-user classroom analytics
