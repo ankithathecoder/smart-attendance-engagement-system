@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>How the System Works</h1>
+
+<ol class="mt-4">
+
+<li>
+Navigate to the <strong>Analyze</strong> page and start a session.
+</li>
+
+<li>
+Your webcam will open in a separate window where the system begins
+capturing video frames.
+</li>
+
+<li>
+During the session, the system detects your face and tracks behavioral
+features such as face presence, movement, and stability.
+</li>
+
+<li>
+The session runs for up to <strong>60 seconds</strong>.  
+You can press <strong>ESC</strong> in the webcam window to stop the
+recording early.
+</li>
+
+<li>
+The extracted features are passed to a machine learning model which
+predicts your attention level.
+</li>
+
+<li>
+A result report is generated showing:
+<ul>
+<li>Attendance status</li>
+<li>Attention score</li>
+<li>Predicted engagement level</li>
+<li>Attention trend over time</li>
+<li>Attentive vs distracted breakdown</li>
+</ul>
+</li>
+
+<li>
+You can download a summary of the session as a PDF report.
+</li>
+
+</ol>
+
+{% endblock %}

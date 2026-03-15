@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width:1000px;">
+
+<h1 class="text-center mb-4">Attention Analysis Result</h1>
+
+<div class="row mb-4">
+
+<div class="col-md-4 text-center">
+
+<h4>Attendance</h4>
+
+<h2 class="fw-bold
+{% if attendance == 'Present' %}
+text-success
+{% else %}
+text-danger
+{% endif %}
+">
+{{ attendance }}
+</h2>
+
+</div>
+
+
+<div class="col-md-4 text-center">
+
+<h4>Recording Time</h4>
+
+<h2>{{ session_duration }} sec</h2>
+
+</div>
+
+
+<div class="col-md-4 text-center">
+
+<h4>Predicted Attention</h4>
+
+<h2>{{ prediction }}</h2>
+
+</div>
+
+</div>
+
+
+<hr>
+{% if attendance == "Absent" and session_duration < 15 %}
+
+<p class="text-warning">
+Session too short. Minimum duration for attendance is 15 seconds.
+</p>
+
+{% endif %}
+
+<h4 class="mt-4">Attention Score</h4>
+
+<div class="progress mb-4" style="height:30px">
+
+<div
+class="progress-bar
+{% if attention_score > 75 %}
+bg-success
+{% elif attention_score >= 40 %}
+bg-warning
+{% else %}
+bg-danger
+{% endif %}"
+role="progressbar"
+style="width: {{ attention_score }}%"
+>
+
+{{ attention_score|round(1) }}%
+
+</div>
+
+</div>
+
+<div class="row mt-5 justify-content-center">
+
+<div class="col-md-5">
+<div class="card p-3 shadow-sm text-center">
+
+<h5 class="mb-3">Attention Over Time</h5>
+
+<div style="height:320px;">
+<canvas id="lineChart"></canvas>
+</div>
+
+</div>
+</div>
+
+<div class="col-md-5">
+<div class="card p-3 shadow-sm text-center">
+
+<h5 class="mb-3">Attentive vs Distracted</h5>
+
+<div style="height:320px;">
+<canvas id="pieChart"></canvas>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="text-center mt-5">
+
+<a href="/download-report" class="btn btn-primary btn-lg">
+Download Report (PDF)
+</a>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const timePoints = {{ time_points | tojson }};
+const attentionHistory = {{ attention_history | tojson }};
+
+const attentiveCount = {{ attentive_count }};
+const distractedCount = {{ distracted_count }};
+
+
+// Line Chart
+const ctx = document.getElementById('lineChart');
+
+new Chart(ctx, {
+
+type: 'line',
+
+data: {
+
+labels: timePoints,
+
+datasets: [{
+label: 'Attention Score',
+data: attentionHistory,
+borderWidth: 3,
+fill: true,
+tension: 0.3
+}]
+
+},
+
+options: {
+
+maintainAspectRatio: false,
+
+scales: {
+
+y: {
+beginAtZero: true,
+max: 100
+}
+
+}
+
+}
+
+});
+
+
+// Pie Chart
+const ctx2 = document.getElementById('pieChart');
+
+new Chart(ctx2, {
+
+type: 'pie',
+
+data: {
+
+labels: ['Attentive', 'Distracted'],
+
+datasets: [{
+
+data: [attentiveCount, distractedCount]
+
+}]
+
+}
+
+});
+
+</script>
+
+{% endblock %}

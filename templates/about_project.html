@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>About This Project</h1>
+
+<p class="mt-4">
+The AI Engagement Analyzer is a prototype system designed to evaluate
+user attention during a session using computer vision and machine learning.
+The platform captures webcam input, extracts behavioral features, and
+generates an engagement report including attention trends and attendance
+evaluation.
+</p>
+
+<h3 class="mt-4">System Capabilities</h3>
+
+<ul>
+
+<li>Real-time face detection using OpenCV</li>
+<li>Feature extraction based on facial presence and movement</li>
+<li>Machine learning based attention classification</li>
+<li>Session analytics with visual charts</li>
+<li>Attendance evaluation based on session duration and engagement</li>
+<li>Downloadable session report</li>
+
+</ul>
+
+<h3 class="mt-4">Technologies Used</h3>
+
+<ul>
+
+<li>Python</li>
+<li>Flask (Web Framework)</li>
+<li>OpenCV (Computer Vision)</li>
+<li>Scikit-learn (Machine Learning)</li>
+<li>NumPy (Numerical Processing)</li>
+<li>Chart.js (Data Visualization)</li>
+
+</ul>
+
+<h3 class="mt-4">Limitations</h3>
+
+<ul>
+
+<li>Face detection accuracy can vary depending on lighting conditions.</li>
+<li>The attention model uses limited behavioral features and may not capture all engagement patterns.</li>
+<li>The system is intended for research and demonstration purposes.</li>
+
+</ul>
+
+{% endblock %}

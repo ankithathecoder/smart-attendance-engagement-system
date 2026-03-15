@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+<h1 class="display-4">Smart Attendance & Engagement System</h1>
+
+<p class="lead mt-3 text-center">
+An AI-powered system that analyzes user engagement using computer vision
+and machine learning. The platform captures webcam data, evaluates
+attention patterns, and generates a visual engagement report for each
+session.
+</p>
+
+<a href="/analyze" class="btn btn-primary btn-lg mt-4">
+Start Analysis
+</a>
+
+</div>
+
+<hr class="my-5">
+
+<div class="row text-center">
+
+<div class="row text-center mt-5">
+
+<div class="col-md-4">
+<h3>AI Attention Detection</h3>
+<p>
+Uses computer vision to detect face presence, movement, and engagement
+patterns in real-time during a session.
+</p>
+</div>
+
+<div class="col-md-4">
+<h3>Engagement Analytics</h3>
+<p>
+Generates visual insights including attention score, engagement trends,
+and attentive vs distracted breakdown using interactive charts.
+</p>
+</div>
+
+<div class="col-md-4">
+<h3>Session Report</h3>
+<p>
+Automatically evaluates attendance eligibility and produces a
+downloadable session report summarizing attention performance.
+</p>
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
